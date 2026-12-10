@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>7909 Jasons Landing Way | Calla Brown Realty</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+    --teal: #2a6b6b;
+    --teal-dark: #1e4f4f;
+    --teal-light: #3a8b8b;
+    --gold: #c9a96e;
+    --cream: #f8f6f2;
+    --white: #ffffff;
+    --dark: #1a1a2e;
+    --gray: #6b7280;
+    --light-gray: #e5e7eb;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'Inter', sans-serif;
+    color: var(--dark);
+    background: var(--white);
+    line-height: 1.6;
+}
+
+/* Hero Section */
+.hero {
+    position: relative;
+    width: 100%;
+    height: 70vh;
+    min-height: 500px;
+    overflow: hidden;
+}
+
+.hero img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.hero-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 60px 40px 40px;
+    background: linear-gradient(transparent, rgba(0,0,0,0.7));
+    color: white;
+}
+.hero-address {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.hero-city {
+    font-size: 1.1rem;
+    font-weight: 300;
+    letter-spacing: 1px;
+    opacity: 0.9;
+}
+
+/* Status Badge */
+.status-badge {
+    display: inline-block;
+    background: var(--teal);
+    color: white;
+    padding: 8px 24px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+/* Price Section */
+.price-section {
+    text-align: center;
+    padding: 50px 20px;
+    background: var(--white);
+}
+
+.price-label {
+    font-size: 0.8rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gray);
+    margin-bottom: 10px;
+}
+
+.price {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
+    font-weight: 700;
+    color: var(--dark);
+}
+/* Stats Bar */
+.stats-bar {
+    background: var(--teal-dark);
+    color: white;
+    padding: 40px 20px;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.stat-item {
+    padding: 10px;
+}
+
+.stat-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    font-weight: 600;
+    display: block;
+}
+
+.stat-label {
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    opacity: 0.8;
+    margin-top: 5px;
+}
+
+/* Description */
+.description {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 60px 30px;
+}
+
+.section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    color: var(--teal-dark);
+    margin-bottom: 20px;
+}
+.description p {
+    font-size: 1rem;
+    line-height: 1.8;
+    color: #444;
+    margin-bottom: 15px;
+}
+
+/* Features */
+.features {
+    background: var(--cream);
+    padding: 50px 30px;
+}
+
+.features-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px 30px;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.feature-tag {
+    font-size: 0.95rem;
+    color: var(--dark);
+    white-space: nowrap;
+}
+
+.feature-tag::before {
+    content: '•';
+    color: var(--teal);
+    margin-right: 8px;
+}
+
+/* Media Tabs */
+.media-section {
+    padding: 50px 30px;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.media-tabs {
+    display: flex;
+    gap: 30px;
+    border-bottom: 2px solid var(--light-gray);
+    margin-bottom: 30px;
+    overflow-x: auto;
+}
+
+.media-tab {
+    padding: 12px 5px;
+    font-size: 1.1rem;
+    color: var(--gray);
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    transition: all 0.3s;
+    white-space: nowrap;
+    background: none;
+    border-top: none;
+    border-left: none;
+    border-right: none;
+    font-family: inherit;
+}
+
+.media-tab.active {
+    color: var(--dark);
+    border-bottom-color: var(--teal);
+    font-weight: 500;
+}
+
+.media-tab:hover {
+    color: var(--dark);
+}
+
+.view-all {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.view-all a {
+    color: var(--teal);
+    text-decoration: none;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+}
+
+.photo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 15px;
+}
+
+.photo-grid img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: transform 0.3s;
+}
+
+.photo-grid img:hover {
+    transform: scale(1.02);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+/* Photo Categories */
+.photo-categories {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 20px;
+    justify-content: center;
+}
+
+.photo-cat {
+    padding: 8px 20px;
+    font-size: 0.85rem;
+    color: var(--gray);
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    background: none;
+    border-top: none;
+    border-left: none;
+    border-right: none;
+    font-family: inherit;
+    transition: color 0.2s, border-bottom-color 0.2s;
+}
+
+.photo-cat.active {
+    color: var(--dark);
+    border-bottom-color: var(--teal);
+    font-weight: 500;
+}
+
+.photo-cat:hover {
+    color: var(--dark);
+}
+
+/* Floor Plans */
+.floor-tabs {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 20px;
+    justify-content: center;
+}
+
+.floor-tab {
+    padding: 8px 20px;
+    font-size: 0.9rem;
+    color: var(--gray);
+    cursor: pointer;
+    border: 1px solid var(--light-gray);
+    border-radius: 4px;
+    background: white;
+    font-family: inherit;
+}
+
+.floor-tab.active {
+    background: var(--teal);
+    color: white;
+    border-color: var(--teal);
+}
+
+/* Agent Card */
+.agent-section {
+    background: var(--cream);
+    padding: 60px 30px;
+    text-align: center;
+}
+
+.agent-card {
+    max-width: 500px;
+    margin: 0 auto;
+    background: white;
+    padding: 40px;
+    border-radius: 8px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+}
+
+.agent-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    color: var(--teal-dark);
+    margin-bottom: 5px;
+}
+
+.agent-card .agent-title {
+    font-size: 0.85rem;
+    color: var(--gray);
+    margin-bottom: 20px;
+}
+.agent-btn {
+    display: inline-block;
+    background: var(--teal);
+    color: white;
+    padding: 14px 36px;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    letter-spacing: 1px;
+    border-radius: 4px;
+    transition: background 0.3s;
+    margin: 5px;
+}
+
+.agent-btn:hover {
+    background: var(--teal-dark);
+}
+
+.agent-btn.outline {
+    background: transparent;
+    color: var(--teal);
+    border: 2px solid var(--teal);
+}
+
+.agent-btn.outline:hover {
+    background: var(--teal);
+    color: white;
+}
+
+/* Schedule Tour - Floating Right */
+.schedule-tour {
+    position: fixed;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    background: var(--white);
+    border: 1px solid var(--light-gray);
+    border-right: none;
+    padding: 15px 10px;
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--teal);
+    cursor: pointer;
+    border-radius: 4px 0 0 4px;
+    box-shadow: -2px 2px 10px rgba(0,0,0,0.1);
+    z-index: 100;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.schedule-tour::before {
+    content: '+';
+    font-size: 1.2rem;
+    writing-mode: horizontal-tb;
+}
+
+/* Chat Widget */
+.chat-widget {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    width: 56px;
+    height: 56px;
+    background: #e8734a;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(232,115,74,0.4);
+    z-index: 200;
+    transition: transform 0.3s;
+}
+
+.chat-widget:hover {
+    transform: scale(1.1);
+}
+
+.chat-widget svg {
+    width: 24px;
+    height: 24px;
+    fill: white;
+}
+
+/* Footer */
+.footer {
+    text-align: center;
+    padding: 30px;
+    font-size: 0.75rem;
+    color: var(--gray);
+    border-top: 1px solid var(--light-gray);
+}
+
+.footer .brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    color: var(--teal-dark);
+    margin-bottom: 5px;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+    .hero { height: 50vh; min-height: 350px; }
+    .hero-address { font-size: 1.6rem; }
+    .price { font-size: 2.2rem; }
+    .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .stat-number { font-size: 1.6rem; }
+    .media-tabs { gap: 15px; }
+    .photo-grid { grid-template-columns: 1fr; }
+    .schedule-tour { display: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- Hero -->
+<section class="hero">
+    <img src="https://assets.cdn.filesafe.space/gaSlNd6jnJb4mlyj7L9p/media/6a399f6894d484b9c6b88c68.jpg" alt="7909 Jasons Landing Way" id="hero-img">
+    <div class="hero-overlay">
+        <div class="hero-address">7909 Jasons Landing Way</div>
+        <div class="hero-city">Severn, MD 21144</div>
+    </div>
+</section>
+
+<!-- Status Badge -->
+<div class="status-badge">Just Listed</div>
+
+<!-- Price -->
+<section class="price-section">
+    <div class="price-label">Offered At</div>
+    <div class="price">$627,000</div>
+</section>
+
+<!-- Stats Bar -->
+<section class="stats-bar">
+    <div class="stats-grid">
+        <div class="stat-item">
+            <span class="stat-number">4</span>
+            <span class="stat-label">Beds</span>
+        </div>
+        <div class="stat-item">
+            <span class="stat-number">3.5</span>
+            <span class="stat-label">Baths</span>
+        </div>
+        <div class="stat-item">
+            <span class="stat-number">3,091</span>
+            <span class="stat-label">Sq Ft</span>
+        </div>
+        <div class="stat-item">
+            <span class="stat-number">10,001</span>
+            <span class="stat-label">SF Lot</span>
+        </div>
+    </div>
+</section>
+
+<!-- Description -->
+<section class="description">
+    <h2 class="section-title">Welcome Home</h2>
+    <p>Step through the two-story foyer into a main level designed for the way you actually live. The formal dining room flows into a family room right off the kitchen — the kind of layout where you can cook, host, and still be part of the conversation. The kitchen is generous enough for a spread, and when the weather's right, step out onto the deck and let the backyard do the entertaining.</p>
+    <p>Upstairs, four bedrooms give everyone their own space — the primary suite included. Downstairs, the fully finished basement brings a fifth bedroom plus the kind of flexible space you actually want: a dedicated home office, a Zoom room, a podcasting studio, a theater room, a gym, a playroom — or all of the above. There's genuinely enough square footage down there to make it whatever your life needs right now.</p>
+    <p>And then there's the location. You're minutes from major transportation routes, military bases, and the MARC commuter line — so your commute just got simpler. Shopping, parks, and trails are all close by, and the community pool and rec center are included in your HOA.</p>
+    <p>Solar panels keep summer utility bills in check. The gas fireplace adds warmth and ambiance on cooler evenings. This home is move-in ready — clean, well-maintained, and waiting for you to make it yours.</p>
+</section>
+
+<!-- Features -->
+<section class="features">
+    <div class="features-grid">
+        <span class="feature-tag">Solar Panels</span>
+        <span class="feature-tag">Gas Fireplace</span>
+        <span class="feature-tag">Community Pool</span>
+        <span class="feature-tag">Finished Basement</span>
+        <span class="feature-tag">Hardwood Floors</span>
+        <span class="feature-tag">Deck</span>
+        <span class="feature-tag">Fully Fenced Yard</span>
+        <span class="feature-tag">Formal Dining Room</span>
+        <span class="feature-tag">Kitchen Island</span>
+        <span class="feature-tag">Ceiling Fan(s)</span>
+        <span class="feature-tag">Upper Floor Laundry</span>
+        <span class="feature-tag">Central A/C</span>
+        <span class="feature-tag">2-Car Garage</span>
+    </div>
+</section>
+
+<!-- Media Section -->
+<section class="media-section">
+    <div class="media-tabs">
+        <button class="media-tab active" onclick="showMediaTab('photos')">Photos</button>
+        <button class="media-tab" onclick="showMediaTab('video')">Video Gallery</button>
+        <button class="media-tab" onclick="showMediaTab('tour')">3D Tour</button>
+        <button class="media-tab" onclick="showMediaTab('floorplans')">Floor Plans</button>
+    </div>
+
+<!-- Photos Tab -->
+    <div id="tab-photos" class="media-content">
+        <div class="photo-categories">
+            <button class="photo-cat active" onclick="showPhotoCat('all', this)">All Photos</button>
+            <button class="photo-cat" onclick="showPhotoCat('interior', this)">Interior</button>
+            <button class="photo-cat" onclick="showPhotoCat('exterior', this)">Exterior</button>
+        </div>
+        <div class="view-all"><a href="#">View All Photos →</a></div>
+        <div class="photo-grid" id="photo-grid">
+            <!-- Living Room with Shutters -->
+            <img src="https://assets.cdn.filesafe.space/gaSlNd6jnJb4mlyj7L9p/media/6a399a7594d484b9c6b7a8a8.jpg" alt="Living Room" class="photo-interior" onclick="openLightbox(this.src)" style="cursor:pointer">
+            <!-- Kitchen -->
+            <img src="https://assets.cdn.filesafe.space/gaSlNd6jnJb4mlyj7L9p/media/6a399a7494d484b9c6b7a879.jpg" alt="Kitchen" class="photo-interior" onclick="openLightbox(this.src)" style="cursor:pointer">
+            <!-- Dining Room -->
+            <img src="https://assets.cdn.filesafe.space/gaSlNd6jnJb4mlyj7L9p/media/6a399a757b00529580aa0868.jpg" alt="Dining Room" class="photo-interior" onclick="openLightbox(this.src)" style="cursor:pointer">
+            <!-- Family Room -->
+            <img src="https://assets.cdn.filesafe.space/gaSlNd6jnJb4mlyj7L9p/media/6a399a7521502f4c6100171f.jpg" alt="Family Room" class="photo-interior" onclick="openLightbox(this.src)" style="cursor:pointer">
+            <!-- Bedroom -->
+            <img src="https://assets.cdn.filesafe.space/gaSlNd6jnJb4mlyj7L9p/media/6a399a749aae5140d0b73958.jpg" alt="Bedroom" class="photo-interior" onclick="openLightbox(this.src)" style="cursor:pointer">
+            <!-- Primary Suite -->
+            <img src="https://assets.cdn.filesafe.space/gaSlNd6jnJb4mlyj7L9p/media/6a399a749aae5140d0b7394e.jpg" alt="Primary Suite" class="photo-interior" onclick="openLightbox(this.src)" style="cursor:pointer">
+            <!-- Bathroom -->
+            <img src="https://assets.cdn.filesafe.space/gaSlNd6jnJb4mlyj7L9p/media/6a399a749aae5140d0b73953.jpg" alt="Bathroom" class="photo-interior" onclick="openLightbox(this.src)" style="cursor:pointer">
+            <!-- Garage -->
+            <img src="https://assets.cdn.filesafe.space/gaSlNd6jnJb4mlyj7L9p/media/6a399a759104de6d76148841.jpg" alt="2-Car Garage" class="photo-interior" onclick="openLightbox(this.src)" style="cursor:pointer">
+            <!-- Exterior Photos -->
+            <img src="https://assets.cdn.filesafe.space/gaSlNd6jnJb4mlyj7L9p/media/6a399f68dfe62db453f2c62b.jpg" alt="Front Exterior" class="photo-exterior" onclick="openLightbox(this.src)" style="cursor:pointer">
+            <img src="https://assets.cdn.filesafe.space/gaSlNd6jnJb4mlyj7L9p/media/6a399f6994d484b9c6b88c99.jpg" alt="Deck View" class="photo-exterior" onclick="openLightbox(this.src)" style="cursor:pointer">
+            <img src="https://assets.cdn.filesafe.space/gaSlNd6jnJb4mlyj7L9p/media/6a399f6894d484b9c6b88c64.jpg" alt="Rear Yard" class="photo-exterior" onclick="openLightbox(this.src)" style="cursor:pointer">
+        </div>
+    </div>
+
+<!-- Video Tab -->
+    <div id="tab-video" class="media-content" style="display:none;">
+        <div style="text-align:center; padding:60px 20px; color: var(--gray);">
+            <p style="font-size:1.1rem; margin-bottom: 10px;">🎬 Property Video</p>
+            <p style="font-size:0.9rem;">Want a video walkthrough of this home? Contact us and we'll set one up.</p>
+            <a href="tel:+12403343300" class="agent-btn" style="margin-top: 20px; display: inline-block;">📞 Call to Request a Video Tour</a>
+        </div>
+    </div>
+
+<!-- 3D Tour Tab -->
+    <div id="tab-tour" class="media-content" style="display:none;">
+        <div style="position:relative; padding-bottom:56.25%; height:0; overflow:hidden; border-radius:4px;">
+            <iframe src="https://my.matterport.com/show/?m=Gb7AEit4EMw" style="position:absolute; top:0; left:0; width:100%; height:100%; border:0;" allowfullscreen allow="autoplay; fullscreen; web-share; xr-spatial-tracking;"></iframe>
+        </div>
+    </div>
+
+<!-- Floor Plans Tab -->
+    <div id="tab-floorplans" class="media-content" style="display:none;">
+        <div class="floor-tabs">
+            <button class="floor-tab" onclick="showFloor(1)">Basement</button>
+            <button class="floor-tab active" onclick="showFloor(2)">Main Level</button>
+            <button class="floor-tab" onclick="showFloor(3)">Upper Level</button>
+        </div>
+        <div style="text-align:center; padding:40px 20px;">
+            <img id="floor-img" src="https://assets.cdn.filesafe.space/gaSlNd6jnJb4mlyj7L9p/media/6a399a787b00529580aa08fe.svg" alt="Main Level Floor Plan" style="max-width:100%; border-radius:4px;">
+        </div>
+    </div>
+</section>
+
+<!-- Property Details -->
+<section class="description">
+    <h2 class="section-title">Property Details</h2>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:15px; font-size:0.95rem;">
+        <div><strong>MLS #:</strong> MDAA2149782</div>
+        <div><strong>Square Footage:</strong> 3,091 sq ft total (2,171 above grade + 920 finished basement)</div>
+        <div><strong>Year Built:</strong> 2000</div>
+        <div><strong>Style:</strong> Colonial</div>
+        <div><strong>Structure:</strong> Single Family Detached</div>
+        <div><strong>Basement:</strong> Fully Finished</div>
+        <div><strong>Garage:</strong> 2-Car Attached</div>
+        <div><strong>HOA:</strong> $85/month</div>
+        <div><strong>Taxes:</strong> $4,332/year</div>
+        <div><strong>Lot Size:</strong> 10,001 sqft</div>
+        <div><strong>Schools:</strong> Severn Elementary / Old Mill Middle North / Severn Run High</div>
+    </div>
+</section>
+
+<!-- Agent CTA -->
+    <section class="agent-section" id="agent-section">
+        <div class="agent-card">
+            <h3>Kiesett Collier Newton</h3>
+            <div class="agent-title">Calla Brown Realty</div>
+            <div style="margin-top: 25px;">
+            <a href="#" class="agent-btn" onclick="alert('Chat feature coming soon!')">💬 Chat with an Agent</a>
+            <a href="mailto:info@callabrown.com" class="agent-btn outline">✉️ Email Agent</a>
+        </div>
+        <div style="margin-top: 20px; padding-top: 20px; border-top: 1px solid #e5e7eb;">
+            <a href="javascript:void(0)" onclick="openCalendar()" class="agent-btn" style="background: var(--gold);">📅 Schedule a Tour</a>
+        </div>
+        <div style="margin-top: 15px;">
+            <a href="https://applynow.theperfecthomemortgage.com" target="_blank" class="agent-btn outline" style="font-size: 0.85rem;">💰 Financing Information</a>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+    <div class="brand">Calla Brown Realty</div>
+    <div>1125 West Street Suite 507, Annapolis, MD 21401</div>
+    <div style="margin-top: 10px; display: flex; justify-content: center; align-items: center; gap: 30px; flex-wrap: wrap;">
+        <img src="https://msgsndr-private.storage.googleapis.com/locationPhotos/e07f1f09-e169-48e5-9754-1cb9ca0dde15.png" alt="Calla Brown Realty" style="height: 50px; object-fit: contain;">
+        <img src="https://www.nar.realtor/sites/default/files/realtor-logo-white-2024.png" alt="REALTOR" style="height: 40px; object-fit: contain; filter: grayscale(100%); opacity: 0.7;" onerror="this.style.display='none'">
+        <svg viewBox="0 0 100 80" style="height:50px; flex-shrink:0;" aria-label="Equal Housing Opportunity"><path d="M50 15 L85 45 L85 70 L15 70 L15 45 Z" fill="none" stroke="#6b7280" stroke-width="3"/><text x="50" y="54" text-anchor="middle" font-size="10" fill="#6b7280" font-family="Arial">EQUAL</text><text x="50" y="65" text-anchor="middle" font-size="8" fill="#6b7280" font-family="Arial">HOUSING</text></svg>
+    </div>
+    <div style="margin-top:10px;">© 2026 Calla Brown Realty. All rights reserved.</div>
+    <div style="margin-top:15px; font-size:0.7rem; color:#999; max-width:600px; margin-left:auto; margin-right:auto; line-height:1.5;">Disclaimer: All information provided is deemed to be accurate but should not be relied upon. Buyers should independently verify all information including but not limited to square footage, lot size, school assignments, taxes, HOA fees, and property features.</div>
+</footer>
+
+<!-- Lightbox Modal -->
+    <div id="lightbox" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.9); z-index:9999; cursor:pointer;" onclick="closeLightbox()">
+        <img id="lightbox-img" src="" style="max-width:90%; max-height:90%; position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); border-radius:4px;">
+        <span style="position:absolute; top:20px; right:30px; color:white; font-size:2rem; cursor:pointer;">&times;</span>
+    </div>
+<!-- Calendar Modal -->
+    <div id="calendar-modal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.9); z-index:9999; cursor:pointer;" onclick="closeCalendar()">
+        <div style="position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); width:90%; max-width:700px; height:80%; background:white; border-radius:8px; overflow:hidden;" onclick="event.stopPropagation()">
+            <div style="display:flex; justify-content:space-between; align-items:center; padding:15px 20px; border-bottom:1px solid #e5e7eb;">
+                <strong style="font-family:'Playfair Display',serif; color:#1e4f4f;">Schedule a Tour</strong>
+                <span onclick="closeCalendar()" style="cursor:pointer; font-size:1.5rem; color:#6b7280;">&times;</span>
+            </div>
+            <div id="calendar-container" style="width:100%; height:calc(100% - 60px); overflow:hidden;"></div>
+        </div>
+    </div>
+
+<!-- Schedule a Tour (floating) -->
+    <a href="javascript:void(0)" onclick="openCalendar()" class="schedule-tour">Schedule a Tour</a>
+
+<!-- Chat Widget -->
+    <div class="chat-widget" onclick="alert('Chat coming soon!')">
+        <svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>
+    </div>
+
+<script>
+function showMediaTab(tab) {
+    document.querySelectorAll('.media-content').forEach(el => el.style.display = 'none');
+    document.querySelectorAll('.media-tab').forEach(el => el.classList.remove('active'));
+    document.getElementById('tab-' + tab).style.display = 'block';
+    event.target.classList.add('active');
+}
+
+function showFloor(floor) {
+    document.querySelectorAll('.floor-tab').forEach(el => el.classList.remove('active'));
+    event.target.classList.add('active');
+    const floorImg = document.getElementById('floor-img');
+    const urls = {
+        1: 'https://assets.cdn.filesafe.space/gaSlNd6jnJb4mlyj7L9p/media/6a399a777b00529580aa08f2.svg',
+        2: 'https://assets.cdn.filesafe.space/gaSlNd6jnJb4mlyj7L9p/media/6a399a787b00529580aa08fe.svg',
+        3: 'https://assets.cdn.filesafe.space/gaSlNd6jnJb4mlyj7L9p/media/6a399a7818f53fe5a6997105.svg'
+    };
+    floorImg.src = urls[floor] || urls[2];
+}
+
+function openLightbox(src) {
+    document.getElementById('lightbox-img').src = src;
+    document.getElementById('lightbox').style.display = 'block';
+    document.body.style.overflow = 'hidden';
+}
+function closeLightbox() {
+    document.getElementById('lightbox').style.display = 'none';
+    document.body.style.overflow = '';
+}
+function openCalendar() {
+    const container = document.getElementById('calendar-container');
+    // Only inject the iframe — script is preloaded at page load
+    container.innerHTML = '<iframe src="https://www.callabrownrealty.com/widget/booking/fTbk8GVOj6hQuNEApwyL" style="width:100%;height:100%;border:none;overflow:hidden;" scrolling="no" id="cStIovJG51Tkpx5P9e_1782408100318"></iframe>';
+    document.getElementById('calendar-modal').style.display = 'block';
+    document.body.style.overflow = 'hidden';
+}
+function closeCalendar() {
+    document.getElementById('calendar-modal').style.display = 'none';
+    document.getElementById('calendar-container').innerHTML = '';
+    document.body.style.overflow = '';
+}
+function showPhotoCat(cat, btn) {
+    document.querySelectorAll('.photo-cat').forEach(el => el.classList.remove('active'));
+    btn.classList.add('active');
+    const grid = document.getElementById('photo-grid');
+    if (!grid) return;
+    grid.querySelectorAll('img').forEach(img => {
+        if (cat === 'all') {
+            img.style.display = 'block';
+        } else if (cat === 'interior') {
+            img.style.display = img.classList.contains('photo-interior') ? 'block' : 'none';
+        } else if (cat === 'exterior') {
+            img.style.display = img.classList.contains('photo-exterior') ? 'block' : 'none';
+        }
+    });
+}
+</script>
+
+<!-- Preload calendar embed script so innerHTML injection works -->
+<script>
+(function() {
+    var s = document.createElement('script');
+    s.src = 'https://www.callabrownrealty.com/js/form_embed.js';
+    s.type = 'text/javascript';
+    document.head.appendChild(s);
+})();
+</script>
+
+</body>
+</html>
