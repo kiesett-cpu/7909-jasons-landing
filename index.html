@@ -480,10 +480,11 @@ function submitInquiry(e) {
   var payload = {
     name: document.getElementById('inqName').value.trim(),
     phone: document.getElementById('inqPhone').value.trim(),
+    email: (document.getElementById('inqEmail') || { value: '' }).value.trim(),
     day: document.getElementById('inqDay').value,
     interest: document.getElementById('inqInterest').value,
     message: document.getElementById('inqMsg').value.trim(),
-    address: (document.getElementById('inqAddress') || { value: '' }).value.trim(),
+    address: [(document.getElementById('inqAddress')||{value:''}).value.trim(), (document.getElementById('inqCity')||{value:''}).value.trim(), ((document.getElementById('inqState')||{value:''}).value.trim()+' '+(document.getElementById('inqZip')||{value:''}).value.trim()).trim()].filter(Boolean).join(', '),
     contactConsent: document.getElementById('contactConsent').checked,
     consentText: 'Calla Brown Realty may call, email, or text me about this home and my request, including by automated technology or AI. Consent is not required to buy; message/data rates may apply. Reply STOP to opt out.',
     consentedAt: new Date().toISOString(),
