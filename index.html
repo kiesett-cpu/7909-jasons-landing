@@ -389,6 +389,15 @@ h1, h2, h3 { font-family: 'Playfair Display', serif; color: var(--teal-dark); }
         <div id="addressWrap" style="display:none;">
           <label for="inqAddress">Your Home Address</label>
           <input id="inqAddress" type="text" placeholder="Street address of your home">
+          <label for="inqCity">City</label>
+          <input id="inqCity" type="text" placeholder="City" value="Severn">
+          <label for="inqState">State</label>
+          <input id="inqState" type="text" placeholder="State" value="MD">
+          <label for="inqZip">ZIP</label>
+          <input id="inqZip" type="text" placeholder="ZIP" value="21144">
+          <label for="inqEmail">Email (for your full comparison)</label>
+          <input id="inqEmail" type="email" placeholder="you@example.com">
+          <p style="font-size:0.85rem;opacity:0.8;">You'll see an instant estimate here right away, and we'll email you a more thorough comparison after.</p>
         </div>
         <label for="inqMsg">Message (optional)</label>
         <textarea id="inqMsg" placeholder="Anything you'd like us to know"></textarea>
@@ -480,7 +489,17 @@ function submitInquiry(e) {
   }).catch(function () {});
   var interest = document.getElementById('inqInterest').value;
   var thanks = document.getElementById('formThanks');
-  if (interest.indexOf('comparison') > -1) thanks.textContent = "Thanks \u2014 your request is in. We'll put together your home comparison report and reach out by phone shortly.";
+  if (interest.indexOf('comparison') > -1) {
+    thanks.textContent = "Thanks \u2014 your request is in. Pulling your instant estimate now\u2026 A more thorough comparison will follow by email.";
+    fetch('https://property-backend-two-omega.vercel.app/api/property-lookup', {
+      method: 'POST', headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({street: document.getElementById('inqAddress').value, city: document.getElementById('inqCity').value, state: document.getElementById('inqState').value, zip: document.getElementById('inqZip').value})
+    }).then(function(r){ return r.json(); }).then(function(d){
+      var v = d.estimatedValue || d.value || d.estimate;
+      if (v) thanks.textContent = "Your instant estimate: $" + Number(v).toLocaleString() + ". This is a starting point, not an appraisal \u2014 we'll email you a more thorough comparison of your home against 7909 Jasons Landing Way and recent Severn sales.";
+      else thanks.textContent = "Thanks \u2014 your request is in. We couldn't pull an instant estimate for that address, so we'll email you the full comparison instead.";
+    }).catch(function(){ thanks.textContent = "Thanks \u2014 your request is in. We'll email you a more thorough comparison shortly."; });
+  }
   else if (interest.indexOf('rent') > -1) thanks.textContent = "Thanks \u2014 your request is in. We'll reach out by phone shortly with what your rent could buy.";
   else if (interest.indexOf('question') > -1) thanks.textContent = "Thanks \u2014 your question is in. We'll reach out by phone shortly.";
   else thanks.textContent = "Thanks \u2014 your request is in. We'll confirm your tour by phone shortly.";
