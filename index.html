@@ -380,12 +380,16 @@ h1, h2, h3 { font-family: 'Playfair Display', serif; color: var(--teal-dark); }
         <label for="inqDay">Preferred Day for a Tour</label>
         <input id="inqDay" type="date">
         <label for="inqInterest">I'm interested in</label>
-        <select id="inqInterest">
+        <select id="inqInterest" onchange="toggleAddress()">
           <option>Touring this home</option>
           <option>A home comparison report (I'm a neighbor thinking of selling)</option>
           <option>What my rent could buy (I'm renting nearby)</option>
           <option>Just a question about the home</option>
         </select>
+        <div id="addressWrap" style="display:none;">
+          <label for="inqAddress">Your Home Address</label>
+          <input id="inqAddress" type="text" placeholder="Street address of your home">
+        </div>
         <label for="inqMsg">Message (optional)</label>
         <textarea id="inqMsg" placeholder="Anything you'd like us to know"></textarea>
         <div style="margin-top: 22px; text-align: center;">
@@ -454,6 +458,10 @@ function calcPayment() {
   document.getElementById('calcPI').textContent = '$' + Math.round(pi).toLocaleString();
   document.getElementById('calcTotal').textContent = '$' + Math.round(total).toLocaleString() + ' / mo';
 }
+function toggleAddress() {
+  var v = document.getElementById('inqInterest').value;
+  document.getElementById('addressWrap').style.display = v.indexOf('comparison') > -1 ? 'block' : 'none';
+}
 function submitInquiry(e) {
   e.preventDefault();
   var payload = {
@@ -470,7 +478,13 @@ function submitInquiry(e) {
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(payload)
   }).catch(function () {});
-  document.getElementById('formThanks').style.display = 'block';
+  var interest = document.getElementById('inqInterest').value;
+  var thanks = document.getElementById('formThanks');
+  if (interest.indexOf('comparison') > -1) thanks.textContent = "Thanks \u2014 your request is in. We'll put together your home comparison report and reach out by phone shortly.";
+  else if (interest.indexOf('rent') > -1) thanks.textContent = "Thanks \u2014 your request is in. We'll reach out by phone shortly with what your rent could buy.";
+  else if (interest.indexOf('question') > -1) thanks.textContent = "Thanks \u2014 your question is in. We'll reach out by phone shortly.";
+  else thanks.textContent = "Thanks \u2014 your request is in. We'll confirm your tour by phone shortly.";
+  thanks.style.display = 'block';
   document.getElementById('formThanks').scrollIntoView({ behavior: 'smooth', block: 'center' });
 }
 calcPayment();
