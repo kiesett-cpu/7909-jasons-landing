@@ -401,6 +401,10 @@ h1, h2, h3 { font-family: 'Playfair Display', serif; color: var(--teal-dark); }
         </div>
         <label for="inqMsg">Message (optional)</label>
         <textarea id="inqMsg" placeholder="Anything you'd like us to know"></textarea>
+        <label for="contactConsent" style="display:grid;grid-template-columns:22px 1fr;gap:10px;align-items:start;margin-top:18px;padding:14px;background:#f7f3ea;border:1px solid #ddd;border-radius:5px;font-size:0.8rem;line-height:1.45;text-transform:none;letter-spacing:normal;color:#444;">
+          <input id="contactConsent" type="checkbox" required style="width:20px;height:20px;margin-top:1px;">
+          <span><strong>I agree to be contacted.</strong> Calla Brown Realty may call, email, or text me about this home and my request, including by automated technology or AI. Consent is not required to buy; message/data rates may apply. Reply STOP to opt out.</span>
+        </label>
         <div style="margin-top: 22px; text-align: center;">
           <button class="btn gold" type="submit">Send My Request</button>
         </div>
@@ -480,6 +484,9 @@ function submitInquiry(e) {
     interest: document.getElementById('inqInterest').value,
     message: document.getElementById('inqMsg').value.trim(),
     address: (document.getElementById('inqAddress') || { value: '' }).value.trim(),
+    contactConsent: document.getElementById('contactConsent').checked,
+    consentText: 'Calla Brown Realty may call, email, or text me about this home and my request, including by automated technology or AI. Consent is not required to buy; message/data rates may apply. Reply STOP to opt out.',
+    consentedAt: new Date().toISOString(),
     source: '7909 Jasons Landing Way website'
   };
   fetch('https://services.leadconnectorhq.com/hooks/gaSlNd6jnJb4mlyj7L9p/webhook-trigger/dd097c41-1b14-4d1d-9bd3-46abaca3ed92', {
