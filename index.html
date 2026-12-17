@@ -891,5 +891,47 @@ document.addEventListener('DOMContentLoaded',function(){
  if(btns.length){btns[0].insertAdjacentHTML('beforebegin',steps);}
 });
 </script>
+<script>
+(function(){
+  if(document.getElementById('textAskInPerson'))return;
+  function make(id,label,msg){
+    var wrap=document.createElement('div');
+    wrap.style.cssText='text-align:center;margin:22px auto 6px;max-width:640px;padding:0 12px;box-sizing:border-box;';
+    var a=document.createElement('a');
+    a.id=id;a.className='btn gold textBtn';a.textContent=label;
+    a.href='sms:+13015502261?&body='+encodeURIComponent(msg);
+    a.style.cssText='max-width:100%;box-sizing:border-box;white-space:normal;line-height:1.35;';
+    wrap.appendChild(a);
+    return {wrap:wrap,link:a};
+  }
+  function heading(txt){var hs=document.querySelectorAll('h2,h3');for(var i=0;i<hs.length;i++){if(hs[i].textContent.trim().indexOf(txt)===0)return hs[i];}return null;}
+  var inPerson=make('textAskInPerson','I want to see this in person','Hi, I want to see 7909 Jasons Landing Way in person. Please text me a time I can come. (7909-INPERSON)');
+  var ph=heading('Photos');var psec=ph?ph.closest('section'):null;
+  if(psec){(psec.querySelector('.wrap')||psec).appendChild(inPerson.wrap);}
+  var base2='Hi, please text me the special financing and first-time home buyer programs 7909 Jasons Landing Way qualifies for. (7909-PROGRAMS)';
+  var programs=make('textAskPrograms','Text me the programs this home qualifies for',base2);
+  var rentSec=document.getElementById('rent-quiz');
+  if(rentSec){(rentSec.querySelector('.wrap')||rentSec).appendChild(programs.wrap);}
+  programs.link.addEventListener('click',function(){
+    var r=document.getElementById('rentAmount');
+    var v=r?String(r.value||'').replace(/[^0-9.]/g,''):'';
+    var msg=base2+(v?' My rent is $'+v+'/month.':'');
+    programs.link.href='sms:+13015502261?&body='+encodeURIComponent(msg);
+  });
+  var base3='Hi, please text me what I might net if I sold my home. (7909-NET)';
+  var net=make('textAskNet','Text me what I might net',base3);
+  var inq=document.getElementById('inquire');
+  if(inq){var form=inq.querySelector('form');if(form&&form.parentNode){form.parentNode.insertBefore(net.wrap,form);}else{inq.appendChild(net.wrap);}}
+  net.link.addEventListener('click',function(){
+    function val(id){var el=document.getElementById(id);return el?String(el.value||'').trim():'';}
+    var parts=[];
+    var place=[val('inqAddress'),val('inqCity'),val('inqState'),val('inqZip')].filter(Boolean).join(', ');
+    if(place)parts.push('My home is at '+place+'.');
+    var beds=val('inqBeds'),baths=val('inqBaths');
+    if(beds||baths)parts.push('It has '+(beds?beds+' beds':'')+(beds&&baths?' and ':'')+(baths?baths+' baths':'')+'.');
+    net.link.href='sms:+13015502261?&body='+encodeURIComponent(base3+(parts.length?' '+parts.join(' '):''));
+  });
+})();
+</script>
 </body>
 </html>
