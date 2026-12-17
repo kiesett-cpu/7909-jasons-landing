@@ -882,5 +882,14 @@ document.querySelectorAll('.textBtn').forEach(function(btn){ btn.addEventListene
   }
 }); });
 </script>
+<style>.text-helper{display:block;font-size:15px;line-height:1.45;margin:6px 0 10px;text-align:center}.text-steps{font-size:17px;line-height:1.5;background:#fff8e6;border:2px solid #c9a227;border-radius:12px;padding:14px 18px;margin:14px auto;max-width:640px;text-align:left}.text-steps ol{margin:6px 0 0 22px;padding:0}</style>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+ var steps='<div class="text-steps"><strong>How it works:</strong><ol><li>Tap a button.</li><li>Your text app opens with a message already typed for you.</li><li>Just press send. We reply by text.</li></ol></div>';
+ var btns=document.querySelectorAll('a[href^="sms:"]');
+ btns.forEach(function(b){var h=document.createElement('span');h.className='text-helper';h.textContent='Opens your text app. Message is already typed — just press send.';b.insertAdjacentElement('afterend',h);});
+ if(btns.length){btns[0].insertAdjacentHTML('beforebegin',steps);}
+});
+</script>
 </body>
 </html>
