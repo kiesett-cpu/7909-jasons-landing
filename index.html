@@ -908,7 +908,8 @@ document.addEventListener('DOMContentLoaded',function(){
   var inPerson=make('textAskInPerson','I want to see this in person','Hi, I want to see 7909 Jasons Landing Way in person. Please text me a time I can come. (7909-INPERSON)');
   var ph=heading('Photos');var psec=ph?ph.closest('section'):null;
   if(psec){(psec.querySelector('.wrap')||psec).appendChild(inPerson.wrap);}
-  var base2='Hi, please text me the special financing programs for this home, 7909 Jasons Landing Way. (7909-PROGRAMS)';
+  inPerson.wrap.style.display='none';function showInPerson(){inPerson.wrap.style.display='block';}document.querySelectorAll('.media-tab').forEach(function(t){t.addEventListener('click',showInPerson);});var gal=document.querySelector('.gallery');if(gal)gal.addEventListener('click',showInPerson);var pane=document.getElementById('pane-tour3d');if(pane)pane.addEventListener('pointerdown',showInPerson);window.addEventListener('blur',function(){if(document.activeElement&&document.activeElement.tagName==='IFRAME')showInPerson();});
+    var base2='Hi, please text me the special financing programs for this home, 7909 Jasons Landing Way. (7909-PROGRAMS)';
   var programs=make('textAskPrograms','Text me the special financing programs for this home',base2);
   var rentSec=document.getElementById('rent-quiz');
   if(rentSec){(rentSec.querySelector('.wrap')||rentSec).appendChild(programs.wrap);}
@@ -918,7 +919,8 @@ document.addEventListener('DOMContentLoaded',function(){
     var msg=base2+(v?' My rent is $'+v+'/month.':'');
     programs.link.href='sms:+13015502261?&body='+encodeURIComponent(msg);
   });
-  var base3='Hi, please text me what I might net if I sold my home. (7909-NET)';
+  programs.wrap.style.display='none';var rentInput=document.getElementById('rentAmount');function syncPrograms(){var v=rentInput?String(rentInput.value||'').replace(/[^0-9.]/g,''):'';var msg=base2+(v?' My rent is $'+v+'/month.':'');programs.link.href='sms:+13015502261?&body='+encodeURIComponent(msg);programs.wrap.style.display=(v&&parseFloat(v)>0)?'block':'none';}if(rentInput){rentInput.addEventListener('input',syncPrograms);rentInput.addEventListener('change',syncPrograms);}syncPrograms();
+    var base3='Hi, please text me what I might net if I sold my home. (7909-NET)';
   var net=make('textAskNet','Text me what I might net',base3);
   var inq=document.getElementById('inquire');
   if(inq){var form=inq.querySelector('form');if(form&&form.parentNode){form.parentNode.insertBefore(net.wrap,form);}else{inq.appendChild(net.wrap);}}
@@ -951,13 +953,13 @@ document.addEventListener('DOMContentLoaded',function(){
   var rail=document.querySelector('.floating-contact');
   var steps=document.querySelector('.text-steps');
   if(rail&&steps){
-    steps.innerHTML='<strong>How it works:</strong> Click here — text from your phone, then hit Send.';
+    steps.innerHTML='<strong>How it works:</strong> Click here — text from your phone, then hit Send. Message is already typed.';
     rail.insertBefore(steps,rail.firstChild);
   }
   var helpers=document.querySelectorAll('.text-helper');
   for(var i=0;i<helpers.length;i++){var h=helpers[i];
-    if(rail&&rail.contains(h)){h.remove();}
-    else{var sp=h.querySelector('span');if(sp)sp.remove();var br=h.querySelector('br');if(br)br.remove();}
+    h.remove();
+    
   }
   if(rail&&!rail.querySelector('.sms-rates')){
     var rates=document.createElement('div');
